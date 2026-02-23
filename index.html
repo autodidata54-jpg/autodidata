@@ -1,0 +1,930 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoDidata — Método Científico de Estudos</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FFFFFF',
+                        dark: '#1A1A1A',
+                        accent: '#ADD8E6',
+                        accentLight: '#EEF7FB',
+                        cta: '#5BA4C8',
+                        footer: '#0D0D0D',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero': "url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')",
+                        'problem': "url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')",
+                        'solution1': "url('https://images.unsplash.com/photo-1456406644174-8ddd4cd52a06?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')",
+                        'solution2': "url('https://images.unsplash.com/photo-1506784381862-2f3b97b0aae9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')",
+                        'cta-final': "url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Utilities */
+        .glass-nav {
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .text-outline-subtle {
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+            color: transparent;
+        }
+
+        .text-outline-dark {
+            -webkit-text-stroke: 1px rgba(26, 26, 26, 0.1);
+            color: transparent;
+        }
+
+        .btn-hover-fx {
+            transition: all 0.3s ease;
+        }
+
+        .btn-hover-fx:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px rgba(91, 164, 200, 0.5);
+        }
+
+        .animate-bounce-slow {
+            animation: bounce 3s infinite;
+        }
+    </style>
+</head>
+
+<body class="font-sans text-dark bg-primary antialiased selection:bg-accent selection:text-dark">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#home" class="flex items-center">
+                <img src="logo.png" alt="AutoDidata Logo" class="h-12 object-contain" />
+            </a>
+            <div class="hidden md:flex gap-6 items-center">
+                <a href="#preview" class="text-white hover:text-accent font-medium transition-colors">Ver Conteúdo</a>
+                <a href="#offer"
+                    class="bg-cta text-white px-6 py-2.5 rounded hover:bg-[#478DAE] transition-colors font-medium">Comprar
+                    Agora</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: Herói -->
+    <section class="relative min-h-screen flex items-center justify-center bg-hero bg-cover bg-center" id="home">
+        <div class="absolute inset-0 bg-[#0A1128]/80"></div>
+        <div class="relative z-10 max-w-4xl mx-auto px-6 text-center text-white mt-16">
+            <span class="inline-block uppercase tracking-[0.2em] text-accent text-sm font-semibold mb-6">
+                AutoDidata • Método Científico de Estudos
+            </span>
+            <h1 class="font-serif text-5xl md:text-7xl font-bold leading-tight mb-6">
+                Aprendendo a Estudar <br /><span class="text-accent italic font-normal">&</span> Foco e Atenção
+            </h1>
+            <h2 class="text-xl md:text-2xl font-light text-gray-200 mb-8 max-w-3xl mx-auto">
+                O Guia Definitivo para Otimizar seu Cérebro, Conquistar Foco e a sua Aprovação.
+            </h2>
+            <p class="text-base md:text-lg text-gray-300 mb-12 max-w-2xl mx-auto leading-relaxed">
+                Transforme horas de estudo ineficiente em resultados concretos, domine sua atenção e conquiste a
+                aprovação através do método científico. Com os dois manuais, você terá o arsenal completo para sua
+                jornada.
+            </p>
+            <div class="flex flex-col items-center">
+                <a href="#offer"
+                    class="btn-hover-fx bg-cta text-white px-8 py-4 rounded-md text-lg font-semibold w-full sm:w-auto text-center flex items-center justify-center gap-2 shadow-lg">
+                    Quero Minha Aprovação — Comprar Agora
+                    <i class="ph-bold ph-arrow-right"></i>
+                </a>
+                <p class="text-xs text-gray-400 mt-4 flex items-center gap-1">
+                    <i class="ph-fill ph-lock-key"></i> Acesso imediato após o pagamento. Garantia de 7 dias.
+                </p>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce-slow text-white/50">
+            <i class="ph ph-arrow-down text-3xl"></i>
+        </div>
+    </section>
+
+    <!-- SECTION 2: O Problema -->
+    <section class="relative min-h-screen flex items-center bg-problem bg-cover bg-center" id="problem">
+        <div class="absolute inset-0 bg-black/80"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6 w-full py-24">
+            <div class="max-w-xl">
+                <div class="w-16 h-16 rounded-full border-2 border-accent flex items-center justify-center mb-8">
+                    <i class="ph ph-brain text-accent text-3xl"></i>
+                </div>
+                <div class="text-[8rem] font-serif font-bold text-outline-subtle leading-none -ml-2 mb-4">
+                    01
+                </div>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-white mb-6">
+                    O Diagnóstico
+                    <span class="block text-2xl md:text-3xl font-light text-gray-300 mt-4">Você estuda muito, mas sente
+                        que não está evoluindo?</span>
+                </h2>
+                <p class="text-gray-300 text-lg leading-relaxed mb-8">
+                    Milhares de candidatos dedicam horas exaustivas aos livros e ainda assim reprovam. O problema
+                    raramente é falta de esforço — é a ausência de método.
+                </p>
+                <p class="text-gray-300 text-lg leading-relaxed">
+                    Estudar sem conhecer o funcionamento do próprio cérebro é como tentar vencer uma maratona sem nunca
+                    ter treinado a técnica de corrida. Sua energia é desperdiçada em práticas que não geram retenção ou
+                    aprendizado real.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: A Solução Manual 1 -->
+    <section class="relative min-h-screen flex items-center bg-solution1 bg-cover bg-center" id="solution1">
+        <div class="absolute inset-0 bg-[#0A1128]/85"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6 w-full py-24 flex justify-end text-right">
+            <div class="max-w-xl flex flex-col items-end">
+                <div class="w-16 h-16 rounded-full border-2 border-accent flex items-center justify-center mb-8">
+                    <i class="ph ph-book-open-text text-accent text-3xl"></i>
+                </div>
+                <div class="text-[8rem] font-serif font-bold text-outline-subtle leading-none -mr-2 mb-4">
+                    02
+                </div>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-white mb-6">
+                    A Solução
+                    <span class="block text-2xl md:text-3xl font-light text-accent mt-4">"Aprendendo a
+                        Estudar"</span>
+                    <span class="block text-xl md:text-2xl font-light text-gray-300 mt-2">64 páginas que mudam
+                        sua
+                        trajetória</span>
+                </h2>
+                <p class="text-gray-300 text-lg leading-relaxed mb-8 text-right">
+                    Este manual compila décadas de pesquisa de grandes especialistas em aprendizado para
+                    resolver os
+                    problemas práticos do estudante. Em 18 capítulos organizados em 6 partes — Fundamentos,
+                    Organização,
+                    Método Eficiente, Rotina e Disciplina, Reta Final e Pós-Prova —, você aprenderá a dominar o
+                    tempo,
+                    combater a procrastinação e construir um método de estudo verdadeiramente eficaz.
+                </p>
+                <a href="#offer"
+                    class="btn-hover-fx bg-white text-dark px-8 py-3 rounded text-lg font-medium hover:bg-gray-100">
+                    Adquirir Manual 1 — R$ 29,90
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2.5: O Valor da Síntese (Economia de Tempo e Dinheiro) -->
+    <section class="py-24 bg-[#EEF7FB] relative overflow-hidden" id="value">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 flex flex-col items-center">
+                <div
+                    class="relative z-10 w-16 h-16 rounded-full border-2 border-accent flex items-center justify-center mb-6 bg-white">
+                    <i class="ph ph-trend-up text-accent text-3xl"></i>
+                </div>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-dark relative z-10">
+                    O Atalho para o Seu Sucesso
+                </h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto mt-4">
+                    Reunimos a essência das maiores autoridades em aprendizagem para que você não precise gastar
+                    centenas de reais e perder milhares de horas lendo teoria.
+                </p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-12 mb-16">
+                <!-- Os Livros Antigos -->
+                <div class="flex flex-col sm:flex-row gap-4 items-center">
+                    <!-- Livro 1 -->
+                    <div
+                        class="bg-white p-4 rounded-xl shadow-md flex flex-col items-center w-[160px] text-center border border-gray-100 transform hover:-translate-y-2 transition-transform duration-300">
+                        <img src="livro1.png" alt="Como Passar em Provas e Concursos"
+                            class="h-32 object-contain mb-3 drop-shadow-md rounded" />
+                        <span class="text-xs font-bold text-dark w-full line-clamp-2 leading-tight">Como Passar
+                            em Provas e Concursos</span>
+                        <span class="text-[10px] text-gray-500 mt-1 line-clamp-1">William Douglas</span>
+                        <span class="text-xs text-red-500 font-semibold mt-1">616 Páginas</span>
+                        <span class="text-[11px] text-gray-400 line-through mt-1">R$ 179,90</span>
+                    </div>
+                    <div class="text-3xl font-bold text-gray-300 hidden sm:block">+</div>
+                    <!-- Livro 2 -->
+                    <div
+                        class="bg-white p-4 rounded-xl shadow-md flex flex-col items-center w-[160px] text-center border border-gray-100 transform hover:-translate-y-2 transition-transform duration-300">
+                        <img src="livro2.png" alt="Como Estudar para Concursos"
+                            class="h-32 object-contain mb-3 drop-shadow-md rounded" />
+                        <span class="text-xs font-bold text-dark w-full line-clamp-2 leading-tight">Como Estudar
+                            para Concursos</span>
+                        <span class="text-[10px] text-gray-500 mt-1 line-clamp-1">Alexandre Meirelles</span>
+                        <span class="text-xs text-red-500 font-semibold mt-1">496 Páginas</span>
+                        <span class="text-[11px] text-gray-400 line-through mt-1">R$ 109,90</span>
+                    </div>
+                    <div class="text-3xl font-bold text-gray-300 hidden sm:block">+</div>
+                    <!-- Livro 3 -->
+                    <div
+                        class="bg-white p-4 rounded-xl shadow-md flex flex-col items-center w-[160px] text-center border border-gray-100 transform hover:-translate-y-2 transition-transform duration-300">
+                        <img src="livro3.png" alt="Como Estudar e Como Aprender"
+                            class="h-32 object-contain mb-3 drop-shadow-md rounded" />
+                        <span class="text-xs font-bold text-dark w-full line-clamp-2 leading-tight">Como Estudar
+                            e Como Aprender</span>
+                        <span class="text-[10px] text-gray-500 mt-1 line-clamp-1">Emilio Mira y López</span>
+                        <span class="text-xs text-red-500 font-semibold mt-1">92 Páginas</span>
+                        <span class="text-[11px] text-gray-400 line-through mt-1">R$ 46,90</span>
+                    </div>
+                </div>
+
+                <!-- Setas de Animação -->
+                <div class="flex flex-col items-center text-cta">
+                    <i class="ph-fill ph-arrow-right text-5xl hidden lg:block animate-pulse"></i>
+                    <i class="ph-fill ph-arrow-down text-5xl block lg:hidden animate-bounce mt-4 mb-4"></i>
+                </div>
+
+                <!-- O Manual 1 -->
+                <div
+                    class="bg-white p-6 rounded-2xl border-2 border-cta flex flex-col items-center w-[220px] sm:w-[280px] text-center shadow-[0_0_30px_rgba(91,164,200,0.4)] relative transform hover:scale-105 transition-all duration-500">
+                    <div class="absolute -top-4 bg-cta text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
+                        A Síntese Perfeita</div>
+                    <img src="manual1.png" alt="Aprendendo a Estudar"
+                        class="h-56 object-contain mb-4 drop-shadow-2xl rounded" />
+                    <span class="text-lg font-serif font-bold text-dark w-full leading-tight mb-2">Manual
+                        Aprendendo a Estudar</span>
+                    <span
+                        class="text-sm text-green-700 font-bold bg-green-50 px-3 py-1 rounded-md border border-green-200">Apenas
+                        64 Páginas</span>
+                    <span class="text-2xl text-cta font-bold mt-3">R$ 29,90</span>
+                </div>
+            </div>
+
+            <div
+                class="bg-white p-8 rounded-xl border border-gray-200 shadow-sm max-w-5xl mx-auto flex flex-col md:flex-row gap-8 items-center">
+                <div class="md:w-1/2">
+                    <h3 class="font-serif text-2xl font-bold text-dark mb-4 drop-shadow-sm">Você prefere perder
+                        tempo ou gabaritar?</h3>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        A teoria completa dos maiores especialistas no assunto custaria a você exatos <strong>R$
+                            336,70</strong> e meses trancado lendo e relendo <strong>1.204 páginas</strong>.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        Nós já fizemos a mineração desse ouro para você. O <em>Manual Aprendendo a Estudar</em>
+                        condensa toda a teoria essencial em um guia absurdamente <strong>direto ao ponto, com
+                            apenas 64 páginas</strong>.
+                    </p>
+                </div>
+                <div class="md:w-1/2 flex flex-col gap-4 w-full">
+                    <div class="flex items-center gap-4 bg-red-50 p-4 rounded-lg border border-red-100">
+                        <div
+                            class="w-12 h-12 bg-red-100 flex items-center justify-center rounded-full text-red-500 shrink-0">
+                            <i class="ph-fill ph-x-circle text-2xl"></i>
+                        </div>
+                        <div>
+                            <span class="block font-bold text-gray-800 text-sm">Caminho Tradicional (3
+                                Livros)</span>
+                            <span class="text-gray-600 text-sm">Mais de 1.204 páginas e R$ 336,70 gastos.</span>
+                        </div>
+                    </div>
+                    <div
+                        class="flex items-center gap-4 bg-green-50 p-4 rounded-lg border border-green-100 transform md:-ml-6 shadow-md relative">
+                        <div class="absolute -left-3 top-1/2 -translate-y-1/2 text-green-500 hidden md:block">
+                            <i class="ph-fill ph-caret-right text-3xl"></i>
+                        </div>
+                        <div
+                            class="w-12 h-12 bg-green-100 flex items-center justify-center rounded-full text-green-600 shrink-0">
+                            <i class="ph-fill ph-check-circle text-2xl"></i>
+                        </div>
+                        <div>
+                            <span class="block font-bold text-gray-800 text-sm">Caminho do Manual
+                                (Síntese)</span>
+                            <span class="text-green-800 text-sm font-medium">Apenas 64 páginas e R$ 29,90. 100%
+                                focado!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: A Solução Manual 2 -->
+    <section class="relative min-h-screen flex items-center bg-solution2 bg-cover bg-center" id="solution2">
+        <div class="absolute inset-0 bg-black/85"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6 w-full py-24">
+            <div class="max-w-xl">
+                <div class="w-16 h-16 rounded-full border-2 border-accent flex items-center justify-center mb-8">
+                    <i class="ph ph-calendar-check text-accent text-3xl"></i>
+                </div>
+                <div class="text-[8rem] font-serif font-bold text-outline-subtle leading-none -ml-2 mb-4">
+                    03
+                </div>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-white mb-6">
+                    O Complemento
+                    <span class="block text-2xl md:text-3xl font-light text-accent mt-4">"Foco e Atenção"</span>
+                    <span class="block text-xl md:text-2xl font-light text-gray-300 mt-2">O Caminho para a
+                        Aprovação com
+                        Método</span>
+                </h2>
+                <p class="text-gray-300 text-lg leading-relaxed mb-8">
+                    Este manual é o guia prático para eliminar distrações, priorizar o essencial e transformar a
+                    atenção
+                    em desempenho nos estudos. Ele complementa o "Aprendendo a Estudar" ao focar na qualidade do
+                    seu
+                    tempo de estudo.
+                </p>
+                <p class="text-gray-300 text-lg leading-relaxed mb-8">
+                    Ensinamos técnicas para manter a concentração, gerenciar a energia mental e otimizar o
+                    ambiente para
+                    o aprendizado profundo. Juntos, os dois manuais formam o arsenal completo para sua
+                    aprovação.
+                </p>
+                <a href="#offer"
+                    class="btn-hover-fx bg-white text-dark px-8 py-3 rounded text-lg font-medium hover:bg-gray-100">
+                    Adquirir Manual 2 — R$ 19,90
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4.5: O Valor da Síntese do Manual 2 (Economia de Tempo e Dinheiro) -->
+    <section class="py-24 bg-[#EEF7FB] relative overflow-hidden" id="value2">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 flex flex-col items-center">
+                <div
+                    class="relative z-10 w-16 h-16 rounded-full border-2 border-accent flex items-center justify-center mb-6 bg-white">
+                    <i class="ph ph-trend-up text-accent text-3xl"></i>
+                </div>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-dark relative z-10">
+                    O Motor da Sua Produtividade
+                </h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto mt-4">
+                    Nós lemos as maiores obras mundiais sobre atenção, produtividade e mindfulness para que você só
+                    precise ler o que importa e aplicar no mesmo dia.
+                </p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-12 mb-16">
+                <!-- Os Livros Antigos -->
+                <div class="flex flex-col sm:flex-row gap-4 items-center">
+                    <!-- Livro 1 -->
+                    <div
+                        class="bg-white p-4 rounded-xl shadow-md flex flex-col items-center w-[160px] text-center border border-gray-100 transform hover:-translate-y-2 transition-transform duration-300">
+                        <img src="livro4.png" alt="Foco: O Motor Oculto da Excelência"
+                            class="h-32 object-contain mb-3 drop-shadow-md rounded" />
+                        <span class="text-xs font-bold text-dark w-full line-clamp-2 leading-tight">Foco: O Motor Oculto
+                            da Excelência</span>
+                        <span class="text-[10px] text-gray-500 mt-1 line-clamp-1">Daniel Goleman</span>
+                        <span class="text-xs text-red-500 font-semibold mt-1">296 Páginas</span>
+                        <span class="text-[11px] text-gray-400 line-through mt-1">R$ 69,90</span>
+                    </div>
+                    <div class="text-3xl font-bold text-gray-300 hidden sm:block">+</div>
+                    <!-- Livro 2 -->
+                    <div
+                        class="bg-white p-4 rounded-xl shadow-md flex flex-col items-center w-[160px] text-center border border-gray-100 transform hover:-translate-y-2 transition-transform duration-300">
+                        <img src="livro5.png" alt="Essencialismo"
+                            class="h-32 object-contain mb-3 drop-shadow-md rounded" />
+                        <span class="text-xs font-bold text-dark w-full line-clamp-2 leading-tight">Essencialismo: A
+                            Busca por Menos</span>
+                        <span class="text-[10px] text-gray-500 mt-1 line-clamp-1">Greg McKeown</span>
+                        <span class="text-xs text-red-500 font-semibold mt-1">272 Páginas</span>
+                        <span class="text-[11px] text-gray-400 line-through mt-1">R$ 41,90</span>
+                    </div>
+                    <div class="text-3xl font-bold text-gray-300 hidden sm:block">+</div>
+                    <!-- Livro 3 -->
+                    <div
+                        class="bg-white p-4 rounded-xl shadow-md flex flex-col items-center w-[160px] text-center border border-gray-100 transform hover:-translate-y-2 transition-transform duration-300">
+                        <img src="livro6.png" alt="Atenção Plena"
+                            class="h-32 object-contain mb-3 drop-shadow-md rounded" />
+                        <span class="text-xs font-bold text-dark w-full line-clamp-2 leading-tight">Atenção Plena
+                            (Mindfulness)</span>
+                        <span class="text-[10px] text-gray-500 mt-1 line-clamp-1">Mark Williams</span>
+                        <span class="text-xs text-red-500 font-semibold mt-1">208 Páginas</span>
+                        <span class="text-[11px] text-gray-400 line-through mt-1">R$ 56,90</span>
+                    </div>
+                </div>
+
+                <!-- Setas de Animação -->
+                <div class="flex flex-col items-center text-cta">
+                    <i class="ph-fill ph-arrow-right text-5xl hidden lg:block animate-pulse"></i>
+                    <i class="ph-fill ph-arrow-down text-5xl block lg:hidden animate-bounce mt-4 mb-4"></i>
+                </div>
+
+                <!-- O Manual 2 -->
+                <div
+                    class="bg-white p-6 rounded-2xl border-2 border-cta flex flex-col items-center w-[220px] sm:w-[280px] text-center shadow-[0_0_30px_rgba(91,164,200,0.4)] relative transform hover:scale-105 transition-all duration-500">
+                    <div class="absolute -top-4 bg-cta text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
+                        Extraído e Aplicado</div>
+                    <img src="manual2.png" alt="Foco e Atenção"
+                        class="h-56 object-contain mb-4 drop-shadow-2xl rounded" />
+                    <span class="text-lg font-serif font-bold text-dark w-full leading-tight mb-2">Manual Foco e
+                        Atenção</span>
+                    <span
+                        class="text-sm text-green-700 font-bold bg-green-50 px-3 py-1 rounded-md border border-green-200">Apenas
+                        42 Páginas</span>
+                    <span class="text-2xl text-cta font-bold mt-3">R$ 19,90</span>
+                </div>
+            </div>
+
+            <div
+                class="bg-white p-8 rounded-xl border border-gray-200 shadow-sm max-w-5xl mx-auto flex flex-col md:flex-row gap-8 items-center">
+                <div class="md:w-1/2">
+                    <h3 class="font-serif text-2xl font-bold text-dark mb-4 drop-shadow-sm">Focar não deveria tomar
+                        muito do seu tempo!</h3>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        Comprar a bibliografia completa sobre o assunto faria você gastar exatos <strong>R$
+                            168,70</strong> e forçaria a leitura massante de outras <strong>776 páginas</strong>
+                        puramente teóricas.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        Nós lapidamos esses ensinamentos e criamos o verdadeiro ouro. O <em>Manual Foco e Atenção</em>
+                        traz as ferramentas precisas, sem rodeios e focadas em resultados, concentradas em
+                        <strong>apenas 42 páginas</strong>.
+                    </p>
+                </div>
+                <div class="md:w-1/2 flex flex-col gap-4 w-full">
+                    <div class="flex items-center gap-4 bg-red-50 p-4 rounded-lg border border-red-100">
+                        <div
+                            class="w-12 h-12 bg-red-100 flex items-center justify-center rounded-full text-red-500 shrink-0">
+                            <i class="ph-fill ph-x-circle text-2xl"></i>
+                        </div>
+                        <div>
+                            <span class="block font-bold text-gray-800 text-sm">Biblioteca Teórica (3 Livros)</span>
+                            <span class="text-gray-600 text-sm">776 páginas com excesso de teoria e R$ 168,70
+                                gastos.</span>
+                        </div>
+                    </div>
+                    <div
+                        class="flex items-center gap-4 bg-green-50 p-4 rounded-lg border border-green-100 transform md:-ml-6 shadow-md relative">
+                        <div class="absolute -left-3 top-1/2 -translate-y-1/2 text-green-500 hidden md:block">
+                            <i class="ph-fill ph-caret-right text-3xl"></i>
+                        </div>
+                        <div
+                            class="w-12 h-12 bg-green-100 flex items-center justify-center rounded-full text-green-600 shrink-0">
+                            <i class="ph-fill ph-check-circle text-2xl"></i>
+                        </div>
+                        <div>
+                            <span class="block font-bold text-gray-800 text-sm">Caminho da Aprovação (Síntese)</span>
+                            <span class="text-green-800 text-sm font-medium">Apenas 42 páginas e R$ 19,90. Direto à
+                                prática!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: Prévia do Conteúdo -->
+    <section class="py-24 bg-white" id="preview">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20 flex flex-col items-center">
+                <div
+                    class="text-[8rem] font-serif font-bold text-outline-dark leading-none absolute opacity-30 select-none">
+                    04
+                </div>
+                <div
+                    class="relative z-10 w-16 h-16 rounded-full border-2 border-accent flex items-center justify-center mb-6 bg-white">
+                    <i class="ph ph-presentation-chart text-accent text-3xl"></i>
+                </div>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-dark relative z-10">
+                    Um Vislumbre do Seu Novo <span class="text-cta">Método de Estudo</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div
+                    class="bg-accentLight p-8 rounded border border-accent/30 hover:shadow-xl transition-all duration-300 group">
+                    <i class="ph ph-brain text-cta text-4xl mb-6 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-serif text-xl font-bold mb-3 text-dark">Fundamentos da Memória</h3>
+                    <p class="text-gray-700 leading-relaxed">Entenda como seu cérebro aprende e aplique isso a
+                        favor da
+                        sua retenção.</p>
+                </div>
+                <!-- Card 2 -->
+                <div
+                    class="bg-accentLight p-8 rounded border border-accent/30 hover:shadow-xl transition-all duration-300 group">
+                    <i class="ph ph-target text-cta text-4xl mb-6 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-serif text-xl font-bold mb-3 text-dark">Foco e Atenção Plena</h3>
+                    <p class="text-gray-700 leading-relaxed">Técnicas para eliminar distrações e manter a
+                        concentração
+                        absoluta nos estudos.</p>
+                </div>
+                <!-- Card 3 -->
+                <div
+                    class="bg-accentLight p-8 rounded border border-accent/30 hover:shadow-xl transition-all duration-300 group">
+                    <i class="ph ph-crosshair text-cta text-4xl mb-6 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-serif text-xl font-bold mb-3 text-dark">Essencialismo nos Estudos</h3>
+                    <p class="text-gray-700 leading-relaxed">Priorize o que realmente importa para otimizar seu
+                        tempo e
+                        energia na reta final.</p>
+                </div>
+                <!-- Card 4 -->
+                <div
+                    class="bg-accentLight p-8 rounded border border-accent/30 hover:shadow-xl transition-all duration-300 group">
+                    <i class="ph ph-clock text-cta text-4xl mb-6 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-serif text-xl font-bold mb-3 text-dark">Rotina e Disciplina</h3>
+                    <p class="text-gray-700 leading-relaxed">Estratégias para estudar com consistência, mesmo
+                        trabalhando
+                        ou naqueles dias de zero motivação.</p>
+                </div>
+                <!-- Card 5 -->
+                <div
+                    class="bg-accentLight p-8 rounded border border-accent/30 hover:shadow-xl transition-all duration-300 group">
+                    <i class="ph ph-trophy text-cta text-4xl mb-6 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-serif text-xl font-bold mb-3 text-dark">Foco em Provas</h3>
+                    <p class="text-gray-700 leading-relaxed">Como manter a atenção sob pressão e garantir o
+                        desempenho
+                        máximo em momentos decisivos.</p>
+                </div>
+                <!-- Card 6 -->
+                <div
+                    class="bg-accentLight p-8 rounded border border-accent/30 hover:shadow-xl transition-all duration-300 group">
+                    <i class="ph ph-trend-up text-cta text-4xl mb-6 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-serif text-xl font-bold mb-3 text-dark">Persistência até a Aprovação</h3>
+                    <p class="text-gray-700 leading-relaxed">A mentalidade e as ferramentas para não desistir
+                        quando os
+                        resultados demoram a aparecer.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: Depoimentos -->
+    <section class="py-24 bg-[#0A0A0A] relative overflow-hidden" id="testimonials">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-20 flex flex-col items-center">
+                <div
+                    class="text-[8rem] font-serif font-bold text-outline-subtle leading-none absolute opacity-20 select-none">
+                    05
+                </div>
+                <div
+                    class="relative z-10 w-16 h-16 rounded-full border-2 border-accent flex items-center justify-center mb-6 bg-[#0A0A0A]">
+                    <i class="ph ph-quotes text-accent text-3xl"></i>
+                </div>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-white relative z-10">
+                    O que dizem nossos leitores
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+                <!-- Depoimento 1 -->
+                <div class="bg-[#1A1A1A] p-8 rounded flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-accent mb-4 text-xl">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i>
+                        </div>
+                        <p class="text-gray-300 italic mb-6 leading-relaxed">
+                            "Caramba, eu estudava muito errado. As dicas de foco melhoraram demais minhas notas
+                            no
+                            QConcursos!"
+                        </p>
+                    </div>
+                    <div class="text-sm">
+                        <span class="block text-white font-medium">Rafael Costa</span>
+                        <span class="text-gray-500">Aprovado TJ-SP</span>
+                    </div>
+                </div>
+                <!-- Depoimento 2 -->
+                <div class="bg-[#1A1A1A] p-8 rounded flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-accent mb-4 text-xl">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i>
+                        </div>
+                        <p class="text-gray-300 italic mb-6 leading-relaxed">
+                            "Isso aqui salvou minha vida. Parei de perder tempo fazendo milhares de resumos
+                            coloridos."
+                        </p>
+                    </div>
+                    <div class="text-sm">
+                        <span class="block text-white font-medium">Amanda Siqueira</span>
+                        <span class="text-gray-500">Preparação Fiscal</span>
+                    </div>
+                </div>
+                <!-- Depoimento 3 -->
+                <div class="bg-[#1A1A1A] p-8 rounded flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-accent mb-4 text-xl">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i>
+                        </div>
+                        <p class="text-gray-300 italic mb-6 leading-relaxed">
+                            "Esse combo foi a melhor decisão. Finalmente consigo focar e render várias horas
+                            seguidas."
+                        </p>
+                    </div>
+                    <div class="text-sm">
+                        <span class="block text-white font-medium">Carlos Eduardo</span>
+                        <span class="text-gray-500">OAB 1ª Fase</span>
+                    </div>
+                </div>
+                <!-- Depoimento 4 -->
+                <div class="bg-[#1A1A1A] p-8 rounded flex flex-col justify-between hidden md:flex">
+                    <div>
+                        <div class="flex text-accent mb-4 text-xl">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i>
+                        </div>
+                        <p class="text-gray-300 italic mb-6 leading-relaxed">
+                            "Amei! Sem papinho furado, as dicas vão logo direto ao que interessa."
+                        </p>
+                    </div>
+                    <div class="text-sm">
+                        <span class="block text-white font-medium">Beatriz Lima</span>
+                        <span class="text-gray-500">Concurso PRF</span>
+                    </div>
+                </div>
+                <!-- Depoimento 5 -->
+                <div class="bg-[#1A1A1A] p-8 rounded flex flex-col justify-between hidden md:flex">
+                    <div>
+                        <div class="flex text-accent mb-4 text-xl">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i>
+                        </div>
+                        <p class="text-gray-300 italic mb-6 leading-relaxed">
+                            "Ajudou muito com o estresse da prova. O manual ensina passo a passo e vc percebe o
+                            resultado no desempenho em pouco tempo."
+                        </p>
+                    </div>
+                    <div class="text-sm">
+                        <span class="block text-white font-medium">Marcos Vinícius</span>
+                        <span class="text-gray-500">INSS</span>
+                    </div>
+                </div>
+                <!-- Depoimento 6 -->
+                <div class="bg-[#1A1A1A] p-8 rounded flex flex-col justify-between hidden lg:flex">
+                    <div>
+                        <div class="flex text-accent mb-4 text-xl">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i>
+                        </div>
+                        <p class="text-gray-300 italic mb-6 leading-relaxed">
+                            "Já indiquei pros meus amigos. Vale demais, evita muita dor de cabeça enquanto vc estuda."
+                        </p>
+                    </div>
+                    <div class="text-sm">
+                        <span class="block text-white font-medium">Juliana Albuquerque</span>
+                        <span class="text-gray-500">Residência Médica</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-center">
+                <div
+                    class="inline-flex items-center gap-3 bg-[#1A1A1A] border border-gray-800 px-6 py-3 rounded-full text-white font-medium">
+                    <span class="text-accent flex"><i class="ph-fill ph-star"></i></span>
+                    4.9 de 5 estrelas — baseado em 50+ avaliações
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: Oferta e Preços -->
+    <section class="py-24 bg-white relative" id="offer">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-20 flex flex-col items-center">
+                <div
+                    class="text-[8rem] font-serif font-bold text-outline-dark leading-none absolute opacity-20 select-none -top-4">
+                    06
+                </div>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-dark relative z-10 mt-8 mb-4">
+                    Sua Jornada Começa Aqui
+                </h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                    Escolha o manual isolado ou aproveite nossa oferta especial no combo definitivo para
+                    otimizar seus
+                    estudos.
+                </p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row items-center justify-center gap-8 max-w-6xl mx-auto">
+                <!-- Card Manual 1 -->
+                <div
+                    class="w-full lg:w-1/3 border border-gray-200 rounded-xl p-8 hover:shadow-lg transition-shadow bg-white flex flex-col h-full">
+                    <div class="flex flex-col grow">
+                        <h3 class="font-serif text-2xl font-bold text-dark mb-2">Aprendendo a Estudar</h3>
+                        <p class="text-gray-500 text-sm mb-6 pb-6 border-b border-gray-100">O manual principal
+                            com 64
+                            páginas sobre métodos práticos para a aprovação.</p>
+
+                        <div class="mb-8">
+                            <span class="text-gray-400 line-through block text-sm mb-1">De R$ 57,90 por</span>
+                            <div class="flex items-baseline gap-1 mt-2">
+                                <span class="text-xl font-bold text-dark">R$</span>
+                                <span class="text-5xl font-bold text-dark tracking-tight">29</span>
+                                <span class="text-xl font-bold text-dark">,90</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-4 text-gray-700 mb-8 grow">
+                            <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-cta mt-1"></i>
+                                Formato Digital (PDF)</li>
+                            <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-cta mt-1"></i>
+                                Acesso Imediato</li>
+                            <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-cta mt-1"></i> 18
+                                Capítulos de Conteúdo</li>
+                        </ul>
+                    </div>
+                    <a href="#"
+                        class="block w-full py-4 text-center rounded border border-cta text-cta font-semibold hover:bg-accentLight transition-colors">
+                        Comprar Manual 1
+                    </a>
+                </div>
+
+                <!-- Card Combo (Destaque) -->
+                <div
+                    class="w-full lg:w-1/3 border-2 border-accent rounded-xl p-8 shadow-2xl bg-white relative transform lg:-translate-y-4 flex flex-col h-full z-10">
+                    <div
+                        class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-accent text-dark font-bold px-4 py-1 rounded-full text-sm flex items-center gap-1 shadow-sm">
+                        <i class="ph-fill ph-star"></i> Mais Popular
+                    </div>
+                    <div class="flex flex-col grow">
+                        <h3 class="font-serif text-2xl font-bold text-cta mb-2">COMBO COMPLETO</h3>
+                        <p class="text-gray-500 text-sm mb-6 pb-6 border-b border-gray-100">Manual 1 (Aprendendo
+                            a
+                            Estudar) + Manual 2 (Foco e Atenção) pelo melhor preço.</p>
+
+                        <div class="mb-8 p-4 bg-accentLight rounded-lg">
+                            <span class="text-gray-500 line-through block text-sm mb-1">Valor separado: R$
+                                49,80</span>
+                            <div class="flex items-baseline gap-1 mt-2">
+                                <span class="text-xl font-bold text-cta">R$</span>
+                                <span class="text-5xl font-bold text-cta tracking-tight">36</span>
+                                <span class="text-xl font-bold text-cta">,90</span>
+                            </div>
+                            <span class="text-xs font-semibold text-cta mt-2 block uppercase tracking-wide">Melhor
+                                custo-benefício</span>
+                        </div>
+
+                        <ul class="space-y-4 text-gray-700 mb-8 grow">
+                            <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-cta mt-1"></i>
+                                <b>Os dois manuais</b> em PDF
+                            </li>
+                            <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-cta mt-1"></i>
+                                Acesso Imediato e vitalício</li>
+                            <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-cta mt-1"></i>
+                                Mais de 100 páginas de puro conteúdo aplicável</li>
+                            <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-cta mt-1"></i>
+                                Bônus Especial surpresa incluído</li>
+                        </ul>
+                    </div>
+                    <a href="#"
+                        class="block w-full py-4 text-center rounded bg-cta text-white font-semibold hover:bg-[#4a8ba9] hover:shadow-lg transition-all transform hover:-translate-y-1">
+                        Garantir o Combo Completo
+                    </a>
+                </div>
+
+                <!-- Card Manual 2 -->
+                <div
+                    class="w-full lg:w-1/3 border border-gray-200 rounded-xl p-8 hover:shadow-lg transition-shadow bg-white flex flex-col h-full">
+                    <div class="flex flex-col grow">
+                        <h3 class="font-serif text-2xl font-bold text-dark mb-2">Foco e Atenção</h3>
+                        <p class="text-gray-500 text-sm mb-6 pb-6 border-b border-gray-100">Manual prático (42
+                            págs)
+                            focado exclusivamente em eliminar distrações.</p>
+
+                        <div class="mb-8">
+                            <span class="text-gray-400 line-through block text-sm mb-1">De R$ 37,90 por</span>
+                            <div class="flex items-baseline gap-1 mt-2">
+                                <span class="text-xl font-bold text-dark">R$</span>
+                                <span class="text-5xl font-bold text-dark tracking-tight">19</span>
+                                <span class="text-xl font-bold text-dark">,90</span>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-4 text-gray-700 mb-8 grow">
+                            <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-cta mt-1"></i>
+                                Formato Digital (PDF)</li>
+                            <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-cta mt-1"></i>
+                                Acesso Imediato</li>
+                            <li class="flex items-start gap-3"><i class="ph-fill ph-check-circle text-cta mt-1"></i> 15
+                                Capítulos Diretos</li>
+                        </ul>
+                    </div>
+                    <a href="#"
+                        class="block w-full py-4 text-center rounded border border-cta text-cta font-semibold hover:bg-accentLight transition-colors">
+                        Comprar Manual 2
+                    </a>
+                </div>
+            </div>
+
+            <div
+                class="mt-16 bg-gray-50 border border-gray-200 rounded-lg p-6 max-w-3xl mx-auto flex items-center gap-6">
+                <i class="ph ph-shield-check text-5xl text-cta"></i>
+                <p class="text-gray-700">
+                    <strong class="text-dark block mb-1">Garantia Incondicional de 7 Dias</strong>
+                    Sua compra é 100% segura. Caso não fique completamente satisfeito com o material nos
+                    primeiros 7
+                    dias após a compra, devolvemos todo o seu dinheiro, sem nenhuma burocracia ou perguntas.
+                    Risco zero
+                    para você.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 8: CTA Final -->
+    <section class="relative min-h-screen flex items-center justify-center bg-cta-final bg-cover bg-center">
+        <div class="absolute inset-0 bg-[#0A1128]/90"></div>
+        <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+            <h2 class="font-serif text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+                Pronto para transformar seu <br /><span class="text-accent italic">método de estudo</span> de
+                uma vez
+                por todas?
+            </h2>
+            <p class="text-xl text-gray-300 mb-12 max-w-2xl mx-auto font-light">
+                Entre em contato ou adquira seu manual agora. Sua aprovação começa com a decisão certa. Não
+                deixe para
+                estudar melhor apenas no próximo edital.
+            </p>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+                <a href="#offer"
+                    class="btn-hover-fx bg-accent text-dark px-10 py-5 rounded font-bold text-lg w-full md:w-auto shadow-xl flex items-center justify-center gap-2">
+                    Sim, quero minha aprovação
+                    <i class="ph-bold ph-arrow-right"></i>
+                </a>
+                <a href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer"
+                    class="btn-hover-fx bg-transparent border border-gray-500 text-white px-8 py-5 rounded font-medium text-lg hover:border-white hover:bg-white/5 w-full md:w-auto flex items-center justify-center gap-2">
+                    <i class="ph ph-whatsapp text-2xl"></i> Tire suas Dúvidas
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white pt-16 pb-8 border-t border-[#1A1A1A]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col items-center justify-center text-center">
+                <div class="flex items-center gap-2 mb-4">
+                    <img src="logo 2.png" alt="AutoDidata Logo" class="h-28 object-contain grayscale opacity-90" />
+                </div>
+                <p class="text-gray-400 mb-8 max-w-md">
+                    O método científico de estudos criado para quem quer parar de perder tempo e começar a
+                    acumular
+                    aprovações.
+                </p>
+                <div class="flex gap-6 mb-12">
+                    <a href="#"
+                        class="w-10 h-10 rounded-full bg-[#1A1A1A] flex items-center justify-center hover:bg-accent hover:text-dark transition-colors text-xl">
+                        <i class="ph-fill ph-instagram-logo"></i>
+                    </a>
+                    <a href="#"
+                        class="w-10 h-10 rounded-full bg-[#1A1A1A] flex items-center justify-center hover:bg-accent hover:text-dark transition-colors text-xl">
+                        <i class="ph-fill ph-youtube-logo"></i>
+                    </a>
+                    <a href="#"
+                        class="w-10 h-10 rounded-full bg-[#1A1A1A] flex items-center justify-center hover:bg-accent hover:text-dark transition-colors text-xl">
+                        <i class="ph-fill ph-tiktok-logo"></i>
+                    </a>
+                </div>
+                <div
+                    class="w-full border-t border-[#222] pt-8 flex flex-col md:flex-row items-center justify-between text-sm text-gray-500">
+                    <p>© 2026 AutoDidata. Todos os direitos reservados.</p>
+                    <div class="flex gap-4 mt-4 md:mt-0">
+                        <a href="#" class="hover:text-white transition-colors">Termos de Uso</a>
+                        <a href="#" class="hover:text-white transition-colors">Políticas de Privacidade</a>
+                    </div>
+                    <p class="mt-4 md:mt-0">contato@autodidata.com.br</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script that adds a background to the navbar when scrolling -->
+    <script>
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-black', 'shadow-md');
+                nav.classList.remove('glass-nav');
+            } else {
+                nav.classList.remove('bg-black', 'shadow-md');
+                nav.classList.add('glass-nav');
+            }
+        });
+    </script>
+</body>
+
+</html>
